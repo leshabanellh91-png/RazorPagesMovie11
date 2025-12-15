@@ -30,7 +30,6 @@
                             </li>
                         }
 
-
                         <li class="nav-item">
                             <a class="nav-link text-light" asp-page="/Index" id="home">Home</a>
                         </li>
@@ -40,16 +39,14 @@
                             <li class="nav-item">
                                 <a class="nav-link text-light" asp-page="/Movies/Index" id="movies">Movies</a>
                             </li>
-                        }
 
-                        <li class="nav-item">
-                            <a class="nav-link text-light" href="/About" id="about">About Us</a>
-                        </li>
-
-                        @if (User.Identity.IsAuthenticated)
-                        {
                             <li class="nav-item">
                                 <a class="nav-link text-light" asp-page="/Bookings/Index" id="bookings">Bookings</a>
+                            </li>
+
+                            <!-- Added My Bookings button -->
+                            <li class="nav-item">
+                                <a class="btn btn-info ms-2" href="/Bookings/History">My Bookings</a>
                             </li>
                         }
                         else
@@ -61,6 +58,10 @@
                                 <a class="nav-link text-light" asp-area="Identity" asp-page="/Account/Register" id="register">Register</a>
                             </li>
                         }
+
+                        <li class="nav-item">
+                            <a class="nav-link text-light" href="/About" id="about">About Us</a>
+                        </li>
 
                     </ul>
 
@@ -87,7 +88,6 @@
                         <option value="ru">Russian</option>
                         <option value="tr">Turkish</option>
                         <option value="th">Thai</option>
-
                     </select>
 
                 </div>
@@ -133,11 +133,5 @@
             changeLanguage(savedLang);
         });
     </script>
-    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-       
-    
-    </ul>
-
-    
 </body>
 </html>

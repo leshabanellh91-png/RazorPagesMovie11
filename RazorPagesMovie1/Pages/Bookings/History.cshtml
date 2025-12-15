@@ -1,0 +1,56 @@
+﻿@page
+@model RazorPagesMovie1.Pages.Bookings.HistoryModel
+@{
+    ViewData["Title"] = "Booking History";
+}
+
+<h2 class="page-title">My Bookings</h2>
+
+
+<div class="mb-3">
+    <a class="btn @(Model.Filter == "All" || string.IsNullOrEmpty(Model.Filter) ? "btn-dark" : "btn-outline-secondary")"
+       asp-page="./History" asp-route-filter="All">All</a>
+    <a class="btn @(Model.Filter == "Active" ? "btn-success" : "btn-outline-success")"
+       asp-page="./History" asp-route-filter="Active">Active</a>
+    <a class="btn @(Model.Filter == "Completed" ? "btn-secondary" : "btn-outline-secondary")"
+       asp-page="./History" asp-route-filter="Completed">Completed</a>
+    <a class="btn @(Model.Filter == "Cancelled" ? "btn-danger" : "btn-outline-danger")"
+       asp-page="./History" asp-route-filter="Cancelled">Cancelled</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Movie</th>
+            <th>Total Price</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.UserBookings != null && Model.UserBookings.Count > 0)
+        {
+            foreach (var booking in Model.UserBookings)
+            {
+                <tr>
+                    <td>@booking.BookingDate.ToString("dd MMM yyyy, HH:mm")</td>
+                    <td>@booking.Movie?.Title</td>
+                    <td>@booking.TotalPrice.ToString("C")</td>
+                    <td>
+                        <span class="badge @(booking.Status == "Active" ? "bg-success" :
+                                            booking.Status == "Cancelled" ? "bg-danger" :
+                                            "bg-secondary")">
+                            @booking.Status
+                        </span>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">No bookings found.</td>
+            </tr>
+        }
+    </tbody>
+</table>
