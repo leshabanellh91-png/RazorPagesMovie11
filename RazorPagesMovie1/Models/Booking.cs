@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.Design;
 using RazorPagesMovie1.Models;
 
 namespace RazorMovieProject.Models
@@ -33,5 +34,6 @@ namespace RazorMovieProject.Models
 
         [DataType(DataType.Currency)]
         public decimal TotalPrice { get; set; }
+        public string Status { get; set; } = "Active";
     }
 }
