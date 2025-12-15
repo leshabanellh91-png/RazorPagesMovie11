@@ -5,6 +5,7 @@
 @{
     ViewData["Title"] = "Bookings";
 }
+
 @if (TempData["Message"] != null)
 {
     var type = TempData["MessageType"] as string;
@@ -22,7 +23,6 @@
 </p>
 
 <div class="row mt-4">
-
     @foreach (var item in Model.Bookings)
     {
         <div class="col-md-4 mb-4">
@@ -61,13 +61,22 @@
                     <div class="mt-3">
                         <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm me-1">Edit</a>
                         <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-info btn-sm me-1 text-white">Details</a>
-                        <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
-                    </div>
 
+                        @if (item.Status != "Cancelled")
+                        {
+                            <form method="post" asp-page-handler="Cancel" style="display:inline;">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-warning btn-sm">Cancel</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Cancelled</span>
+                        }
+                    </div>
 
                 </div>
             </div>
         </div>
     }
-
 </div>
