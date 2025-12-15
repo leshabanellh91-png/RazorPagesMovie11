@@ -35,5 +35,7 @@ namespace RazorMovieProject.Models
         [DataType(DataType.Currency)]
         public decimal TotalPrice { get; set; }
         public string Status { get; set; } = "Active";
+
+
     }
 }

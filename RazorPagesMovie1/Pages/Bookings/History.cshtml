@@ -4,18 +4,14 @@
     ViewData["Title"] = "Booking History";
 }
 
-<h2 class="page-title">My Bookings</h2>
+<h2>My Bookings</h2>
 
-
+<!-- Filter Buttons -->
 <div class="mb-3">
-    <a class="btn @(Model.Filter == "All" || string.IsNullOrEmpty(Model.Filter) ? "btn-dark" : "btn-outline-secondary")"
-       asp-page="./History" asp-route-filter="All">All</a>
-    <a class="btn @(Model.Filter == "Active" ? "btn-success" : "btn-outline-success")"
-       asp-page="./History" asp-route-filter="Active">Active</a>
-    <a class="btn @(Model.Filter == "Completed" ? "btn-secondary" : "btn-outline-secondary")"
-       asp-page="./History" asp-route-filter="Completed">Completed</a>
-    <a class="btn @(Model.Filter == "Cancelled" ? "btn-danger" : "btn-outline-danger")"
-       asp-page="./History" asp-route-filter="Cancelled">Cancelled</a>
+    <a asp-page="./History" asp-route-filter="All" class="btn @(Model.Filter == "All" ? "btn-primary" : "btn-secondary") btn-sm">All</a>
+    <a asp-page="./History" asp-route-filter="Active" class="btn @(Model.Filter == "Active" ? "btn-primary" : "btn-success") btn-sm">Active</a>
+    <a asp-page="./History" asp-route-filter="Completed" class="btn @(Model.Filter == "Completed" ? "btn-primary" : "btn-info") btn-sm">Completed</a>
+    <a asp-page="./History" asp-route-filter="Cancelled" class="btn @(Model.Filter == "Cancelled" ? "btn-primary" : "btn-danger") btn-sm">Cancelled</a>
 </div>
 
 <table class="table table-bordered table-striped">
@@ -37,11 +33,18 @@
                     <td>@booking.Movie?.Title</td>
                     <td>@booking.TotalPrice.ToString("C")</td>
                     <td>
-                        <span class="badge @(booking.Status == "Active" ? "bg-success" :
-                                            booking.Status == "Cancelled" ? "bg-danger" :
-                                            "bg-secondary")">
-                            @booking.Status
-                        </span>
+                        @if (booking.Status == "Active")
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else if (booking.Status == "Completed")
+                        {
+                            <span class="badge bg-info">Completed</span>
+                        }
+                        else if (booking.Status == "Cancelled")
+                        {
+                            <span class="badge bg-danger">Cancelled</span>
+                        }
                     </td>
                 </tr>
             }

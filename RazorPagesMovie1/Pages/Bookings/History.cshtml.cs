@@ -2,8 +2,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using RazorMovieProject.Models;
 using RazorPagesMovie1.Data;
+using RazorPagesMovie1.Models; // Make sure Booking and Movie are in this namespace
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace RazorPagesMovie1.Pages.Bookings
 {
-    [Authorize] // Only allow logged-in users
+    [Authorize] // Only logged-in users can access
     public class HistoryModel : PageModel
     {
         private readonly RazorPagesMovie1Context _context;
@@ -22,38 +22,34 @@ namespace RazorPagesMovie1.Pages.Bookings
         }
 
         // List of bookings for the logged-in user
-        public IList<Booking> UserBookings { get; set; } = default!;
+        public IList<RazorMovieProject.Models.Booking> UserBookings { get; set; } = new List<RazorMovieProject.Models.Booking>();
 
-        // Holds the selected filter from the query string
+        // Filter from query string (All, Active, Completed, Cancelled)
         [BindProperty(SupportsGet = true)]
-        public string Filter { get; set; } = string.Empty;
+        public string Filter { get; set; } = "All";
 
-        // GET: Fetch bookings with optional filtering
         public async Task OnGetAsync()
         {
-            // Get logged-in user ID using Claims
+            // Get logged-in user ID
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            // If no user ID is found, return an empty list
             if (string.IsNullOrEmpty(userId))
             {
-                UserBookings = new List<Booking>();
+                UserBookings = new List<RazorMovieProject.Models.Booking>();
                 return;
             }
 
-            // Start with all bookings for the logged-in user
+            // Base query
             var query = _context.Bookings
-                .Where(b => b.UserId == userId)
-                .Include(b => b.Movie) // include Movie if Booking has a navigation property
-                .AsQueryable();
+                        .Where(b => b.UserId == userId)
+                        .Include(b => b.Movie);
 
-            // Apply filter if provided (case-insensitive)
-            if (!string.IsNullOrEmpty(Filter) && Filter != "All")
+            // Apply filter only if not "All"
+            if (!string.IsNullOrEmpty(Filter) && Filter.ToLower() != "all")
             {
-                query = query.Where(b => b.Status.ToLower() == Filter.ToLower());
+                var filterLower = Filter.ToLower();
+                query = (Microsoft.EntityFrameworkCore.Query.IIncludableQueryable<RazorMovieProject.Models.Booking, Movie?>)query.Where(b => b.Status != null && b.Status.ToLower() == filterLower);
             }
 
-            // Execute query and order by BookingDate descending
             UserBookings = await query
                 .OrderByDescending(b => b.BookingDate)
                 .ToListAsync();
